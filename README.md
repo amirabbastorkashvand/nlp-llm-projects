@@ -1,53 +1,74 @@
-# GPU Computing and Persian NLP
+# NLP, LLMs, GPU Computing & Persian Sentiment Analysis
 
-A practical notebook exploring GPU performance optimization with PyTorch and classical Natural Language Processing (NLP) techniques for Persian text.
+A collection of hands-on projects exploring GPU performance with PyTorch and Natural Language Processing (NLP) for Persian text. The repository currently includes two independently implemented and executed notebooks.
 
-The notebook was independently implemented and executed. It combines hands-on GPU benchmarking with Persian text preprocessing, feature extraction, and sentiment classification experiments.
+## Projects
 
-## Part 1 — GPU Computing and PyTorch Performance
+### 1. Persian Sentiment Analysis with LSTM and TF-IDF
 
+**Notebook:** [persian_sentiment_analysis_lstm_tfidf.ipynb](persian_sentiment_analysis_lstm_tfidf.ipynb)
+
+An end-to-end Persian sentiment classification project comparing a classical TF-IDF + Logistic Regression baseline with a bidirectional LSTM implemented in PyTorch.
+
+**What it covers**
+- Persian text cleaning and normalization
+- Dataset filtering, duplicate removal, and stratified train/validation/test splitting
+- TF-IDF feature extraction and Logistic Regression baseline
+- PyTorch embeddings, padding, batching, and sequence modeling
+- Bidirectional LSTM architecture, class-weighted loss, dropout, and gradient-based training
+- Early stopping / best-checkpoint selection, threshold selection, and evaluation
+- Error analysis, inference on new comments, and model serialization/reloading
+
+**Recorded results**
+
+| Model | Test accuracy | Test macro F1 | Training time |
+|---|---:|---:|---:|
+| TF-IDF + Logistic Regression | 92.8% | 0.922 | ~0.1 s |
+| Bidirectional LSTM | 97.3% | 0.971 | ~4 s |
+
+The LSTM run recorded 97.3% test accuracy and 0.971 macro F1, compared with 92.8% and 0.922 for the TF-IDF baseline. These are results from the recorded split and run, not a guarantee of generalization.
+
+**Dataset limitation:** The comments are synthetic and template-generated. They are not real, scraped, or officially sourced Digikala reviews. The `digikala_*` filenames are retained from the notebook workflow; they do not indicate that the dataset comes from Digikala.
+
+**Saved artifacts**
+- [Trained LSTM checkpoint](digikala_lstm.pth)
+- [TF-IDF baseline artifact](digikala_baseline.pkl)
+
+### 2. GPU Computing and Persian NLP
+
+**Notebook:** [gpu_computing_and_persian_nlp.ipynb](gpu_computing_and_persian_nlp.ipynb)
+
+A practical notebook combining GPU performance experiments with classical NLP techniques for Persian text.
+
+**GPU and PyTorch topics**
 - CPU vs. GPU computation benchmarking
 - CUDA asynchronous execution and accurate timing with `torch.cuda.synchronize()`
-- Host-to-device data transfer overhead
-- Synchronization costs and scalar extraction with `.item()`
-- Batch-size effects on throughput
-- GPU memory management and cache cleanup
+- Host-to-device data transfer overhead and synchronization costs
+- Scalar extraction with `.item()`, batch-size effects, and GPU memory management
 - Float32, Float16, BFloat16, and mixed-precision experiments
 - Runtime comparisons involving ANN, CNN, and GAN workloads
 
-**Recorded environment:** NVIDIA GeForce RTX 4050 Laptop GPU (6 GB), PyTorch 2.14.1+cu126, CUDA available.
-
-**Recorded benchmark examples:** approximately 14.8× GPU speedup over CPU for a 4096×4096 matrix multiplication; mixed precision reduced iteration time from 12.54 ms to about 7.37 ms in the recorded experiment. These measurements are hardware- and workload-specific.
-
-## Part 2 — Persian NLP
-
+**Persian NLP topics**
 - Persian text normalization and tokenization
-- Bag of Words (BOW)
-- Binary and relative-frequency representations
-- TF-IDF implemented manually and with scikit-learn
+- Bag of Words and TF-IDF
 - Vocabulary construction and data-leakage prevention
-- Word n-grams: unigrams, bigrams, and trigrams
-- Negation handling in Persian text
-- Character n-grams
-- Comparison of word-level and character-level features
+- Word n-grams, negation handling, and character n-grams
 - Logistic Regression for sentiment classification
 
-### Dataset and results
+**Recorded environment:** NVIDIA GeForce RTX 4050 Laptop GPU (6 GB), PyTorch 2.14.1+cu126, CUDA available.
 
-The experiment uses a small synthetic, template-based dataset of 180 Persian sentences. On the recorded split, TF-IDF with unigrams and bigrams achieved 87.0% test accuracy. The trigram configuration reached 100% training accuracy and 83.3% test accuracy, suggesting overfitting.
+**Recorded benchmark examples:** approximately 14.8× GPU speedup over CPU for a 4096×4096 matrix multiplication; mixed precision reduced iteration time from 12.54 ms to about 7.37 ms. Measurements are hardware- and workload-specific.
 
-**Important limitation:** these results are from a small synthetic dataset and should not be interpreted as expected performance on real-world Persian user reviews. The notebook emphasizes feature engineering and methodological experiments rather than production-grade sentiment analysis.
+The NLP experiment uses a synthetic, template-based dataset of 180 Persian sentences. TF-IDF with unigrams and bigrams achieved 87.0% test accuracy on the recorded split. The trigram configuration reached 100% training accuracy and 83.3% test accuracy, suggesting overfitting. These results should not be interpreted as expected performance on real-world Persian user reviews.
 
 ## Technologies
 
-- Python
-- PyTorch
-- CUDA
-- NumPy
-- Matplotlib
+- Python, Jupyter Notebook
+- PyTorch, Torchvision, CUDA
+- NumPy, Matplotlib
 - scikit-learn
 - Persian text preprocessing and feature engineering
-- Jupyter Notebook
+- TF-IDF, Logistic Regression, LSTM
 
 ## How to run
 
@@ -56,7 +77,7 @@ The experiment uses a small synthetic, template-based dataset of 180 Persian sen
    git clone https://github.com/amirabbastorkashvand/nlp-llm-projects.git
    cd nlp-llm-projects
    ```
-2. Install the general dependencies:
+2. Install common dependencies:
    ```bash
    python -m pip install jupyter numpy matplotlib scikit-learn
    ```
@@ -65,12 +86,17 @@ The experiment uses a small synthetic, template-based dataset of 180 Persian sen
    ```bash
    jupyter notebook
    ```
-5. Open `gpu_computing_and_persian_nlp.ipynb` and run the cells. CUDA benchmarks require a compatible NVIDIA GPU; the NLP section can run on CPU.
+5. Open either notebook and run its cells. CUDA benchmarks require a compatible NVIDIA GPU; the NLP workflows can run on CPU, though training speed will differ.
+
+The saved `.pth` and `.pkl` artifacts are provided for loading the trained models. Only load pickle files from sources you trust.
 
 ## Repository structure
 
 ```text
 nlp-llm-projects/
 ├── README.md
-└── gpu_computing_and_persian_nlp.ipynb
+├── gpu_computing_and_persian_nlp.ipynb
+├── persian_sentiment_analysis_lstm_tfidf.ipynb
+├── digikala_lstm.pth
+└── digikala_baseline.pkl
 ```
